@@ -23,6 +23,7 @@ const facilities = [
     description: "Relax, refresh and enjoy a comfortable stay.",
     image: images.rooms,
     message: "Hello Kumkum Hotel, please share room details and prices.",
+    link: "/rooms",
   },
   {
     number: "02",
@@ -30,6 +31,7 @@ const facilities = [
     description: "Enjoy memorable dining and warm hospitality.",
     image: images.restaurant,
     message: "Hello, please share your restaurant details.",
+    link: "/restaurant",
   },
   {
     number: "03",
@@ -37,6 +39,7 @@ const facilities = [
     description: "A beautiful venue for your special celebrations.",
     image: images.banquet,
     message: "Hello, I want to enquire about banquet booking.",
+    link: "/banquet",
   },
   {
     number: "04",
@@ -44,7 +47,18 @@ const facilities = [
     description: "Beautiful outdoor spaces for memorable occasions.",
     image: images.garden,
     message: "Hello, please share your garden event facilities.",
+    link: "/banquet",
   },
+];
+
+const navigation = [
+  { name: "Home", href: "/" },
+  { name: "About", href: "/#about" },
+  { name: "Rooms", href: "/rooms" },
+  { name: "Restaurant", href: "/restaurant" },
+  { name: "Banquet", href: "/banquet" },
+  { name: "Gallery", href: "/gallery" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export default function Home() {
@@ -57,7 +71,7 @@ export default function Home() {
       <header className="sticky top-0 z-50 border-b border-[#c4a36a]/30 bg-[#351319]/95 text-[#ead5a5] backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
 
-          <a href="#" className="font-serif text-3xl tracking-[5px]">
+          <a href="/" className="font-serif text-3xl tracking-[5px]">
             KUMKUM
             <span className="mt-1 block text-center text-[9px] tracking-[5px]">
               HOTEL & HOSPITALITY
@@ -68,26 +82,34 @@ export default function Home() {
             className="text-3xl md:hidden"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle navigation"
+            aria-expanded={menuOpen}
           >
             {menuOpen ? "×" : "☰"}
           </button>
 
-          <nav className={`${menuOpen ? "flex" : "hidden"} absolute left-0 top-full w-full flex-col gap-6 bg-[#351319] px-6 py-8 text-sm md:static md:flex md:w-auto md:flex-row md:items-center md:bg-transparent md:p-0`}>
-            {["Home", "About", "Rooms", "Restaurant", "Banquet", "Gallery", "Contact"].map((item) => (
+          <nav
+            className={`${
+              menuOpen ? "flex" : "hidden"
+            } absolute left-0 top-full w-full flex-col gap-6 bg-[#351319] px-6 py-8 text-sm md:static md:flex md:w-auto md:flex-row md:items-center md:bg-transparent md:p-0`}
+          >
+            {navigation.map((item) => (
               <a
-                key={item}
-                href={item === "Home" ? "#" : `#${item.toLowerCase()}`}
+                key={item.href}
+                href={item.href}
                 onClick={() => setMenuOpen(false)}
                 className="transition hover:text-white"
               >
-                {item}
+                {item.name}
               </a>
             ))}
 
             <a
-              href={whatsapp("Hello Kumkum Hotel, I want to make a booking enquiry.")}
+              href={whatsapp(
+                "Hello Kumkum Hotel, I want to make a booking enquiry."
+              )}
               target="_blank"
               rel="noreferrer"
+              onClick={() => setMenuOpen(false)}
               className="bg-[#d7b777] px-6 py-3 text-center text-xs font-bold tracking-wider text-[#351319] transition hover:bg-white"
             >
               RESERVE NOW
@@ -107,9 +129,11 @@ export default function Home() {
 
           <div className="mx-auto mb-8 flex items-center justify-center gap-4">
             <span className="h-px w-12 bg-[#d7b777]" />
+
             <p className="text-xs tracking-[6px] text-[#e9ca8d]">
               THE ART OF INDIAN HOSPITALITY
             </p>
+
             <span className="h-px w-12 bg-[#d7b777]" />
           </div>
 
@@ -127,10 +151,9 @@ export default function Home() {
           </p>
 
           <div className="mt-12 flex flex-wrap justify-center gap-5">
+
             <a
-              href={whatsapp("Hello Kumkum Hotel, I would like to enquire about your services.")}
-              target="_blank"
-              rel="noreferrer"
+              href="#facilities"
               className="bg-[#d7b777] px-9 py-4 text-xs font-bold tracking-widest text-[#351319] transition hover:bg-white"
             >
               DISCOVER OUR SERVICES
@@ -142,6 +165,7 @@ export default function Home() {
             >
               EXPLORE HOTEL
             </a>
+
           </div>
 
           <p className="mt-16 text-xs tracking-[5px] text-[#e5c487]">
@@ -152,6 +176,7 @@ export default function Home() {
 
       {/* INTRODUCTION */}
       <section id="about" className="relative px-6 py-28 text-center">
+
         <p className="text-xs tracking-[5px] text-[#a17b42]">
           WELCOME TO KUMKUM
         </p>
@@ -171,40 +196,54 @@ export default function Home() {
           relaxing stay, enjoying a meal or planning a special
           celebration, we look forward to welcoming you.
         </p>
+
       </section>
 
       {/* FACILITIES */}
-      <section id="rooms" className="bg-[#efe6d8] px-6 py-24">
+      <section id="facilities" className="bg-[#efe6d8] px-6 py-24">
+
         <div className="mx-auto max-w-7xl">
 
           <div className="mb-16 text-center">
+
             <p className="text-xs tracking-[5px] text-[#a17b42]">
               EXPERIENCE OUR HOSPITALITY
             </p>
+
             <h2 className="mt-5 font-serif text-4xl md:text-6xl">
               Discover Our Facilities
             </h2>
+
             <div className="mx-auto mt-7 h-px w-20 bg-[#c6a56c]" />
+
           </div>
 
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+
             {facilities.map((facility) => (
               <article
                 key={facility.number}
                 className="group bg-[#fbf8f1] shadow-sm transition duration-500 hover:-translate-y-2 hover:shadow-xl"
               >
-                <div className="relative overflow-hidden">
-                  <img
-                    src={facility.image}
-                    alt={facility.name}
-                    className="h-72 w-full object-cover transition duration-700 group-hover:scale-110"
-                  />
-                  <span className="absolute left-4 top-4 bg-[#351319] px-4 py-2 text-xs text-[#e9ca8d]">
-                    {facility.number}
-                  </span>
-                </div>
+
+                <a href={facility.link}>
+                  <div className="relative overflow-hidden">
+
+                    <img
+                      src={facility.image}
+                      alt={facility.name}
+                      className="h-72 w-full object-cover transition duration-700 group-hover:scale-110"
+                    />
+
+                    <span className="absolute left-4 top-4 bg-[#351319] px-4 py-2 text-xs text-[#e9ca8d]">
+                      {facility.number}
+                    </span>
+
+                  </div>
+                </a>
 
                 <div className="p-7">
+
                   <h3 className="font-serif text-2xl">
                     {facility.name}
                   </h3>
@@ -213,24 +252,40 @@ export default function Home() {
                     {facility.description}
                   </p>
 
-                  <a
-                    href={whatsapp(facility.message)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-6 inline-block border-b border-[#b18b51] pb-2 text-xs font-bold tracking-widest text-[#7d2831]"
-                  >
-                    ENQUIRE NOW →
-                  </a>
+                  <div className="mt-6 flex flex-wrap gap-4">
+
+                    <a
+                      href={facility.link}
+                      className="border-b border-[#b18b51] pb-2 text-xs font-bold tracking-widest text-[#7d2831]"
+                    >
+                      EXPLORE →
+                    </a>
+
+                    <a
+                      href={whatsapp(facility.message)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="border-b border-[#b18b51] pb-2 text-xs font-bold tracking-widest text-[#7d2831]"
+                    >
+                      ENQUIRE
+                    </a>
+
+                  </div>
+
                 </div>
+
               </article>
             ))}
+
           </div>
         </div>
       </section>
 
       {/* CELEBRATIONS */}
       <section className="relative bg-[#351319] px-6 py-32 text-center text-[#f1dfbd]">
+
         <div className="mx-auto max-w-4xl">
+
           <p className="text-xs tracking-[6px] text-[#d7b777]">
             YOUR SPECIAL MOMENTS
           </p>
@@ -248,31 +303,43 @@ export default function Home() {
           </p>
 
           <a
-            href={whatsapp("Hello Kumkum Hotel, please share your wedding and event packages.")}
+            href={whatsapp(
+              "Hello Kumkum Hotel, please share your wedding and event packages."
+            )}
             target="_blank"
             rel="noreferrer"
             className="mt-10 inline-block bg-[#d7b777] px-10 py-4 text-xs font-bold tracking-widest text-[#351319] transition hover:bg-white"
           >
             PLAN YOUR CELEBRATION
           </a>
+
         </div>
       </section>
 
       {/* GALLERY */}
       <section id="gallery" className="px-6 py-28">
+
         <div className="mx-auto max-w-7xl">
+
           <div className="mb-14 text-center">
+
             <p className="text-xs tracking-[5px] text-[#a17b42]">
               VISUAL JOURNEY
             </p>
+
             <h2 className="mt-5 font-serif text-4xl md:text-6xl">
               Moments at Kumkum
             </h2>
+
           </div>
 
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+
             {facilities.map((facility) => (
-              <div key={facility.name} className="overflow-hidden">
+              <div
+                key={facility.name}
+                className="overflow-hidden"
+              >
                 <img
                   src={facility.image}
                   alt={facility.name}
@@ -280,12 +347,24 @@ export default function Home() {
                 />
               </div>
             ))}
+
           </div>
+
+          <div className="mt-10 text-center">
+            <a
+              href="/gallery"
+              className="inline-block border border-[#351319] px-8 py-4 text-xs font-bold tracking-widest transition hover:bg-[#351319] hover:text-white"
+            >
+              VIEW FULL GALLERY
+            </a>
+          </div>
+
         </div>
       </section>
 
       {/* CONTACT */}
       <section id="contact" className="bg-[#efe6d8] px-6 py-24 text-center">
+
         <p className="text-xs tracking-[5px] text-[#a17b42]">
           WE LOOK FORWARD TO WELCOMING YOU
         </p>
@@ -303,6 +382,7 @@ export default function Home() {
         </p>
 
         <div className="mt-10 flex flex-wrap justify-center gap-4">
+
           <a
             href="tel:+919950621022"
             className="bg-[#351319] px-9 py-4 text-xs font-bold tracking-widest text-white"
@@ -327,11 +407,13 @@ export default function Home() {
           >
             LOCATION
           </a>
+
         </div>
       </section>
 
       {/* FOOTER */}
       <footer className="bg-[#210b10] px-6 py-14 text-center text-[#e9d5ac]">
+
         <h2 className="font-serif text-3xl tracking-[7px]">
           KUMKUM
         </h2>
@@ -349,6 +431,7 @@ export default function Home() {
         <p className="text-xs text-white/40">
           © {new Date().getFullYear()} Kumkum Hotel. All Rights Reserved.
         </p>
+
       </footer>
 
       {/* FLOATING WHATSAPP */}
